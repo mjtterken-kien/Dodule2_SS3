@@ -1,0 +1,11 @@
+CREATE TABLE users (
+    user_id INT PRIMARY KEY AUTO_INCREMENT,
+    username VARCHAR(100) UNIQUE,
+    password VARCHAR(255) NOT NULL,
+    email VARCHAR(150) UNIQUE,
+    status VARCHAR(20) DEFAULT 'ACTIVE'
+);
+ALTER TABLE users
+ADD CONSTRAINT chk_status
+CHECK (status IN ('ACTIVE', 'INACTIVE', 'BLOCKED'));
+DROP TABLE users;
